@@ -3,6 +3,8 @@
 namespace Tests\Feature;
 
 use App\Models\Product;
+use App\Models\Review;
+use App\Models\Transaction;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -298,5 +300,212 @@ class CampusReuseTest extends TestCase
             ->assertSessionHasErrors('offer_type');
 
         $this->assertDatabaseCount('products', 0);
+    }
+
+    public function test_public_profile_displays_student_details_listings_transactions_and_reviews(): void
+    {
+        $profile = User::factory()->create([
+            'name' => 'Dina Mahasiswa',
+            'email' => 'dina@example.test',
+            'campus' => 'Kampus Utama',
+            'study_program' => 'Teknik Informatika',
+        ]);
+        $buyer = User::factory()->create(['name' => 'Raka Pembeli']);
+        $product = Product::create([
+            'user_id' => $profile->id,
+            'name' => 'Kalkulator ilmiah',
+            'description' => 'Masih berfungsi.',
+            'offer_type' => 'dijual',
+            'price' => 25000,
+            'condition' => 'Baik',
+            'category' => 'Elektronik',
+        ]);
+        $transaction = Transaction::create([
+            'product_id' => $product->id,
+            'product_name' => $product->name,
+            'buyer_id' => $buyer->id,
+            'seller_id' => $profile->id,
+            'status' => 'selesai',
+            'handover_at' => now(),
+            'total_amount' => 25000,
+        ]);
+        Review::create([
+            'transaction_id' => $transaction->id,
+            'reviewer_id' => $buyer->id,
+            'user_id' => $profile->id,
+            'rating' => 5,
+            'comment' => 'Penjual ramah dan barang sesuai.',
+        ]);
+
+        $this->get(route('users.show', $profile))
+            ->assertOk()
+            ->assertSee('Dina Mahasiswa')
+            ->assertSee('dina@example.test')
+            ->assertSee('Kampus Utama')
+            ->assertSee('Teknik Informatika')
+            ->assertSee('Kalkulator ilmiah')
+            ->assertSee('Riwayat transaksi')
+            ->assertSee('Rp25.000')
+            ->assertSee('Raka Pembeli')
+            ->assertSee('Rating dan ulasan')
+            ->assertSee('Penjual ramah dan barang sesuai.')
+            ->assertSee('5,0 / 5');
+    }
+
+    public function test_student_can_update_own_profile_and_upload_a_photo(): void
+    {
+        Storage::fake('public');
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->get(route('profile.edit'))
+            ->assertOk()
+            ->assertSee('Edit Profil');
+
+        $this->put(route('profile.update'), [
+            'name' => 'Ayu Kampus',
+            'email' => $user->email,
+            'campus' => 'Kampus Selatan',
+            'study_program' => 'Sistem Informasi',
+            'profile_photo' => UploadedFile::fake()->create('avatar.jpg', 10, 'image/jpeg'),
+        ])->assertRedirect(route('users.show', $user));
+
+        $user->refresh();
+        $this->assertSame('Ayu Kampus', $user->name);
+        $this->assertSame('Kampus Selatan', $user->campus);
+        $this->assertSame('Sistem Informasi', $user->study_program);
+        $this->assertNotNull($user->profile_photo_path);
+        Storage::disk('public')->assertExists($user->profile_photo_path);
+    }
+
+    public function test_profile_edit_requires_authentication(): void
+    {
+        $this->get(route('profile.edit'))->assertRedirect(route('login'));
+        $this->put(route('profile.update'), [])->assertRedirect(route('login'));
+    }
+
+    public function test_request_accept_reservation_and_cancel_flow(): void
+    {
+        $owner = User::factory()->create();
+        $buyer = User::factory()->create();
+        $product = Product::create([
+            'user_id' => $owner->id,
+            'name' => 'Tas kampus',
+            'description' => 'Masih bagus.',
+            'offer_type' => 'donasi',
+            'condition' => 'Baik',
+            'category' => 'Aksesoris',
+            'status' => 'tersedia',
+        ]);
+
+        $this->actingAs($buyer)
+            ->post(route('transactions.store', $product))
+            ->assertRedirect();
+
+        $transaction = Transaction::where('product_id', $product->id)->firstOrFail();
+        $this->assertSame('diminta', $transaction->status);
+
+        $this->actingAs($owner)
+            ->patch(route('transactions.accept', $transaction))
+            ->assertRedirect();
+        $this->assertSame('diterima', $transaction->fresh()->status);
+
+        $this->actingAs($buyer)
+            ->patch(route('transactions.reserve', $transaction))
+            ->assertRedirect();
+        $this->assertSame('direservasi', $transaction->fresh()->status);
+        $this->assertSame('dipesan', $product->fresh()->status);
+    }
+
+    public function test_buyer_can_cancel_request_and_owner_can_reject_it(): void
+    {
+        $owner = User::factory()->create();
+        $buyer = User::factory()->create();
+        $product = Product::create([
+            'user_id' => $owner->id,
+            'name' => 'Jaket',
+            'description' => 'Ukuran M.',
+            'offer_type' => 'dijual',
+            'price' => 50000,
+            'condition' => 'Baik',
+            'category' => 'Pakaian',
+        ]);
+
+        $this->actingAs($buyer)->post(route('transactions.store', $product));
+        $cancelled = Transaction::where('buyer_id', $buyer->id)->firstOrFail();
+        $this->actingAs($buyer)
+            ->patch(route('transactions.cancel', $cancelled))
+            ->assertRedirect();
+        $this->assertSame('dibatalkan', $cancelled->fresh()->status);
+
+        $secondBuyer = User::factory()->create();
+        $this->actingAs($secondBuyer)->post(route('transactions.store', $product));
+        $rejected = Transaction::where('buyer_id', $secondBuyer->id)->firstOrFail();
+        $this->actingAs($owner)
+            ->patch(route('transactions.reject', $rejected))
+            ->assertRedirect();
+        $this->assertSame('ditolak', $rejected->fresh()->status);
+    }
+
+    public function test_transaction_can_move_through_handover_to_completed(): void
+    {
+        $owner = User::factory()->create();
+        $buyer = User::factory()->create();
+        $product = Product::create([
+            'user_id' => $owner->id,
+            'name' => 'Kursi lipat',
+            'description' => 'Masih kokoh.',
+            'offer_type' => 'donasi',
+            'condition' => 'Layak pakai',
+            'category' => 'Perabot',
+        ]);
+
+        $this->actingAs($buyer)->post(route('transactions.store', $product));
+        $transaction = Transaction::where('buyer_id', $buyer->id)->firstOrFail();
+        $this->actingAs($owner)->patch(route('transactions.accept', $transaction));
+        $this->actingAs($buyer)->patch(route('transactions.reserve', $transaction));
+
+        $this->assertSame('direservasi', $transaction->fresh()->status);
+        $this->assertSame('Direservasi', $transaction->fresh()->status_label);
+
+        $this->actingAs($owner)
+            ->patch(route('transactions.handover', $transaction))
+            ->assertRedirect();
+        $this->assertSame('menunggu_serah_terima', $transaction->fresh()->status);
+        $this->assertSame('Menunggu serah terima', $transaction->fresh()->status_label);
+
+        $this->actingAs($owner)
+            ->patch(route('transactions.complete', $transaction))
+            ->assertRedirect();
+        $this->assertSame('selesai', $transaction->fresh()->status);
+        $this->assertSame('Selesai', $transaction->fresh()->status_label);
+        $this->assertSame('selesai', $product->fresh()->status);
+    }
+
+    public function test_duplicate_reservation_is_prevented(): void
+    {
+        $owner = User::factory()->create();
+        $firstBuyer = User::factory()->create();
+        $secondBuyer = User::factory()->create();
+        $product = Product::create([
+            'user_id' => $owner->id,
+            'name' => 'Mouse',
+            'description' => 'Masih berfungsi.',
+            'offer_type' => 'dijual',
+            'price' => 75000,
+            'condition' => 'Sangat baik',
+            'category' => 'Elektronik',
+        ]);
+
+        $this->actingAs($firstBuyer)->post(route('transactions.store', $product));
+        $firstTransaction = Transaction::where('buyer_id', $firstBuyer->id)->firstOrFail();
+        $this->actingAs($owner)->patch(route('transactions.accept', $firstTransaction));
+        $this->actingAs($firstBuyer)->patch(route('transactions.reserve', $firstTransaction));
+
+        $this->actingAs($secondBuyer)
+            ->post(route('transactions.store', $product))
+            ->assertSessionHasErrors('request');
+
+        $this->assertDatabaseCount('transactions', 1);
     }
 }

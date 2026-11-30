@@ -16,6 +16,7 @@ CampusReuse adalah katalog jual beli dan donasi barang mahasiswa. Fitur yang ter
 - Filter katalog berdasarkan kategori dan lokasi kampus.
 - Pencarian barang berdasarkan nama, deskripsi, dan kategori, dengan saran dari penawaran yang tersedia.
 - Manajemen penawaran: tambah, edit, hapus, unggah hingga lima foto, ubah status, dan lihat barang milik sendiri.
+- Profil mahasiswa: foto, kampus/program studi, daftar barang, riwayat transaksi, serta rating dan ulasan.
 
 ### Menjalankan aplikasi
 

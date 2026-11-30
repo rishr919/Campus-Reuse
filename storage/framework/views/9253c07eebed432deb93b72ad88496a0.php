@@ -1,5 +1,3 @@
-
-
 <?php $__env->startSection('title', ($product->exists ? 'Edit' : 'Tambah') . ' Penawaran - CampusReuse'); ?>
 
 <?php $__env->startSection('content'); ?>

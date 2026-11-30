@@ -30,11 +30,20 @@ class ProductController extends Controller
             ->paginate(12)
             ->withQueryString();
 
+        $userRequests = collect();
+        if ($request->user()) {
+            $userRequests = $request->user()->buyerTransactions()
+                ->whereIn('status', ['diminta', 'diterima', 'dipesan', 'direservasi', 'menunggu_serah_terima'])
+                ->get()
+                ->keyBy('product_id');
+        }
+
         return view('products.index', [
             'products' => $products,
             'categories' => Product::query()->whereNotNull('category')->distinct()->orderBy('category')->pluck('category'),
             'locations' => Product::query()->whereNotNull('campus_location')->distinct()->orderBy('campus_location')->pluck('campus_location'),
             'filters' => $filters,
+            'userRequests' => $userRequests,
         ]);
     }
 }

@@ -1,5 +1,3 @@
-
-
 <?php $__env->startSection('title', 'Katalog Barang - CampusReuse'); ?>
 
 <?php $__env->startSection('content'); ?>
@@ -74,9 +72,44 @@
                         <p class="description"><?php echo e($product->description); ?></p>
                         <div class="muted" style="font-size:12px"><?php echo e($product->campus_location ?: 'Lokasi belum dicantumkan'); ?></div>
                         <div class="owner">
-                            <strong><?php echo e($product->owner->name); ?></strong>
+                            <a href="<?php echo e(route('users.show', $product->owner)); ?>"><strong><?php echo e($product->owner->name); ?></strong></a>
                             <div class="muted"><?php echo e($product->owner->email); ?></div>
                         </div>
+                        <?php if(auth()->guard()->check()): ?>
+                            <?php if($product->user_id !== auth()->id()): ?>
+                                <?php ($userRequest = $userRequests->get($product->id)); ?>
+                                <?php if($userRequest): ?>
+                                    <div class="request-action">
+                                        <span class="badge status">Permintaan: <?php echo e($userRequest->status_label); ?></span>
+                                        <?php if(in_array($userRequest->status, ['diminta', 'diterima', 'dipesan', 'direservasi', 'menunggu_serah_terima'])): ?>
+                                            <form method="POST" action="<?php echo e(route('transactions.cancel', $userRequest)); ?>">
+                                                <?php echo csrf_field(); ?>
+                                                <?php echo method_field('PATCH'); ?>
+                                                <button class="button secondary" type="submit">Batalkan</button>
+                                            </form>
+                                        <?php endif; ?>
+                                        <?php if($userRequest->status === 'diterima'): ?>
+                                            <form method="POST" action="<?php echo e(route('transactions.reserve', $userRequest)); ?>">
+                                                <?php echo csrf_field(); ?>
+                                                <?php echo method_field('PATCH'); ?>
+                                                <button class="button" type="submit">Reservasi Barang</button>
+                                            </form>
+                                        <?php endif; ?>
+                                    </div>
+                                <?php elseif($product->status === 'tersedia'): ?>
+                                    <form class="request-action" method="POST" action="<?php echo e(route('transactions.store', $product)); ?>">
+                                        <?php echo csrf_field(); ?>
+                                        <button class="button" type="submit">Ajukan Permintaan</button>
+                                    </form>
+                                <?php else: ?>
+                                    <div class="request-action"><span class="badge status"><?php echo e(ucfirst($product->status)); ?></span></div>
+                                <?php endif; ?>
+                            <?php endif; ?>
+                        <?php else: ?>
+                            <div class="request-action">
+                                <a class="button" href="<?php echo e(route('login')); ?>">Masuk untuk Meminta</a>
+                            </div>
+                        <?php endif; ?>
                     </div>
                 </article>
             <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?>

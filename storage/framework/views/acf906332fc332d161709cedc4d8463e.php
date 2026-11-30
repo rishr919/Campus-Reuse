@@ -1,5 +1,3 @@
-
-
 <?php $__env->startSection('title', 'Cari Barang - CampusReuse'); ?>
 
 <?php $__env->startSection('content'); ?>

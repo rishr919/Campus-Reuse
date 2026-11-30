@@ -106,6 +106,80 @@
         .image-choice { display: grid; gap: 6px; width: 130px; font-size: 12px; }
         .image-choice img { width: 130px; height: 100px; border-radius: 6px; object-fit: cover; }
         .notice { margin-bottom: 18px; padding: 12px 14px; border-radius: 6px; background: var(--surface); font-size: 13px; }
+        .request-action { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+        .request-action form { margin: 0; }
+        .request-action .button { min-height: 38px; padding: 8px 12px; }
+        .transaction-section-title { margin: 24px 0 10px; font-size: 17px; }
+        .transaction-list { display: grid; gap: 10px; }
+        .transaction-card { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px; border: 1px solid var(--border); border-radius: 7px; background: var(--field); }
+        .transaction-card h3 { margin: 0 0 5px; font-size: 15px; }
+        .transaction-card p { margin: 0 0 7px; font-size: 12px; }
+        .profile-header { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 22px; padding: 26px; border-radius: 7px; background: var(--surface); }
+        .profile-avatar { width: 112px; height: 112px; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--border); border-radius: 50%; background: var(--page); font-size: 36px; font-weight: 800; }
+        .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .profile-header h1 { margin: 0 0 8px; font-size: 28px; }
+        .profile-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--muted); font-size: 13px; }
+        .profile-rating { margin-top: 12px; font-size: 13px; }
+        .profile-section { margin-top: 28px; }
+        .profile-section h2 { margin: 0 0 14px; font-size: 20px; }
+        .profile-products { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+        .profile-activity { display: grid; gap: 10px; }
+        .activity-card { padding: 16px; border-radius: 7px; background: var(--surface); }
+        .activity-card h3 { margin: 0 0 6px; font-size: 15px; }
+        .activity-card p { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+        .review-rating { color: #b7791f; letter-spacing: .12em; }
+        .profile-empty { padding: 24px; border-radius: 7px; background: var(--surface); color: var(--muted); text-align: center; font-size: 13px; }
+        .profile-page-heading, .profile-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+        .profile-page-heading { margin: 0 0 18px; }
+        .profile-page-heading h1 { margin: 0 0 5px; font-size: 23px; }
+        .profile-page-heading p, .profile-section-heading p { margin: 0; font-size: 11px; }
+        .profile-summary { display: grid; grid-template-columns: 76px minmax(0, 1fr) 150px; align-items: center; gap: 16px; padding: 18px; border-radius: 7px; background: var(--surface); }
+        .profile-summary .profile-avatar { width: 76px; height: 76px; font-size: 28px; }
+        .profile-identity { min-width: 0; }
+        .profile-name-row { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+        .profile-name-row h2 { margin: 0; font-size: 17px; }
+        .profile-name-row .badge { background: #e4eee2; color: #40543b; }
+        .profile-identity > p { margin: 6px 0; color: var(--muted); font-size: 10px; }
+        .profile-identity > strong { display: block; margin-top: 6px; font-size: 11px; }
+        .profile-summary-stats { display: grid; align-content: center; gap: 7px; min-height: 76px; padding-left: 16px; border-left: 1px solid var(--border); font-size: 10px; }
+        .profile-average { font-size: 22px; line-height: 1.15; }
+        .profile-summary-stats .review-rating { font-size: 12px; }
+        .profile-section { margin-top: 22px; }
+        .profile-section-heading { margin-bottom: 10px; }
+        .profile-section-heading h2 { margin: 0 0 4px; font-size: 16px; }
+        .profile-products { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 0; }
+        .profile-product-card { border: 0; border-radius: 6px; background: var(--surface); }
+        .profile-product-image { height: 112px; display: grid; place-items: center; overflow: hidden; background: var(--page); color: var(--muted); }
+        .profile-product-image img { width: 100%; height: 100%; object-fit: cover; }
+        .profile-product-body { padding: 10px; }
+        .profile-product-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; color: var(--muted); font-size: 9px; }
+        .profile-product-meta .badge { padding: 3px 7px; }
+        .profile-product-body h3 { margin: 9px 0 5px; font-size: 12px; }
+        .profile-product-body > p { min-height: 13px; margin: 0 0 8px; color: var(--muted); font-size: 9px; }
+        .profile-product-price { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12px; font-weight: 800; }
+        .profile-table-wrap { overflow-x: auto; padding: 8px 14px; border-radius: 7px; background: var(--surface); }
+        .profile-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 9px; }
+        .profile-table th { padding: 9px 7px; color: var(--muted); font-weight: 500; white-space: nowrap; }
+        .profile-table td { padding: 10px 7px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+        .profile-table tbody tr:last-child td { border-bottom: 0; }
+        .profile-table td:first-child { white-space: normal; }
+        .profile-table td:first-child strong, .profile-table td:first-child span { display: block; }
+        .profile-table td:first-child span { margin-top: 4px; color: var(--muted); font-size: 9px; }
+        .profile-table .badge { padding: 3px 7px; background: #e4eee2; color: #40543b; }
+        .profile-reviews { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; }
+        .profile-rating-summary, .profile-review-card { padding: 14px; border-radius: 7px; background: var(--surface); }
+        .profile-rating-summary { align-self: start; }
+        .profile-rating-summary .review-rating { display: block; margin-top: 7px; font-size: 11px; }
+        .profile-rating-summary > p { margin: 9px 0 0; color: var(--muted); font-size: 9px; }
+        .rating-breakdown { display: grid; gap: 5px; margin-top: 10px; color: var(--muted); font-size: 9px; }
+        .rating-breakdown div { display: flex; justify-content: space-between; gap: 8px; }
+        .profile-review-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: 12px; }
+        .profile-review-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 10px; }
+        .profile-review-heading time { color: var(--muted); font-size: 9px; white-space: nowrap; }
+        .profile-review-stars { margin-top: 9px; color: #b7791f; font-size: 10px; }
+        .profile-review-stars span { margin-left: 5px; color: var(--text); font-size: 9px; }
+        .profile-review-card > p { margin: 9px 0; font-size: 10px; line-height: 1.5; }
+        .profile-review-card > .muted { font-size: 9px; }
         .search-page { width: min(100%, 900px); margin: 20px auto 0; }
         .search-page h1 { margin: 0 0 8px; font-size: clamp(28px, 4vw, 36px); }
         .search-page > p { margin: 0 0 25px; font-size: 13px; }
@@ -142,6 +216,24 @@
             .search-form .button { width: 100%; }
             .auth-page { min-height: 500px; }
             .site-footer { width: min(100% - 32px, 1280px); }
+            .profile-header { grid-template-columns: auto minmax(0, 1fr); gap: 15px; padding: 18px; }
+            .profile-avatar { width: 76px; height: 76px; font-size: 26px; }
+            .profile-header h1 { font-size: 22px; }
+            .profile-header > .button { grid-column: 1 / -1; }
+            .profile-page-heading, .profile-section-heading { align-items: flex-start; flex-direction: column; }
+            .profile-summary { grid-template-columns: 64px minmax(0, 1fr); gap: 12px; padding: 14px; }
+            .profile-summary .profile-avatar { width: 64px; height: 64px; font-size: 24px; }
+            .profile-summary-stats { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: auto; padding: 12px 0 0; border-top: 1px solid var(--border); border-left: 0; }
+            .profile-products { grid-template-columns: 1fr; }
+            .profile-product-image { height: 180px; }
+            .profile-reviews { grid-template-columns: 1fr; }
+            .profile-review-list { grid-template-columns: 1fr; }
+        }
+        @media (min-width: 561px) and (max-width: 760px) {
+            .profile-products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .profile-summary { grid-template-columns: 76px minmax(0, 1fr) 130px; }
+            .profile-reviews { grid-template-columns: 130px minmax(0, 1fr); }
+            .profile-review-list { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -152,6 +244,9 @@
             <div class="nav-main">
                 <a href="{{ route('products.index') }}">Katalog</a>
                 <a href="{{ route('products.mine') }}">Barang Saya</a>
+                @auth
+                    <a href="{{ route('transactions.index') }}">Permintaan</a>
+                @endauth
                 <a href="{{ route('products.create') }}">Tawarkan Barang</a>
             </div>
             <div class="nav-tools">
@@ -161,7 +256,7 @@
                 <button class="icon-link" type="button" id="theme-toggle" aria-label="Ubah tema" title="Ubah tema">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
                 </button>
-                <a class="icon-link" href="@auth{{ route('products.mine') }}@else{{ route('login') }}@endauth" aria-label="Akun" title="Akun">
+                <a class="icon-link" href="@auth{{ route('users.show', auth()->user()) }}@else{{ route('login') }}@endauth" aria-label="Profil pengguna" title="Profil pengguna">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="9" r="3"></circle><path d="M6.8 18.5c1.1-2.2 3-3.3 5.2-3.3s4.1 1.1 5.2 3.3"></path></svg>
                 </a>
                 @auth

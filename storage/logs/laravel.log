@@ -250,3 +250,22 @@
 #70 C:/xampp/htdocs/laravel-app/vendor/phpunit/phpunit/phpunit(104): PHPUnit/TextUI/Application->run(Array)
 #71 {main}
 "} 
+[2026-11-20 16:56:20] local.ERROR: No arguments expected for "servecd" command, got "C:\xampp\htdocs\laravel-app". {"exception":"[object] (Symfony\\Component\\Console\\Exception\\RuntimeException(code: 0): No arguments expected for \"servecd\" command, got \"C:\\xampp\\htdocs\\laravel-app\". at C:/xampp/htdocs/laravel-app/vendor/symfony/console/Input/ArgvInput.php:199)
+[stacktrace]
+#0 C:/xampp/htdocs/laravel-app/vendor/symfony/console/Input/ArgvInput.php(92): Symfony/Component/Console/Input/ArgvInput->parseArgument('C://xampp//htdocs...')
+#1 C:/xampp/htdocs/laravel-app/vendor/symfony/console/Input/ArgvInput.php(77): Symfony/Component/Console/Input/ArgvInput->parseToken('C://xampp//htdocs...', true)
+#2 C:/xampp/htdocs/laravel-app/vendor/symfony/console/Input/Input.php(53): Symfony/Component/Console/Input/ArgvInput->parse()
+#3 C:/xampp/htdocs/laravel-app/vendor/symfony/console/Command/Command.php(295): Symfony/Component/Console/Input/Input->bind(Object(Symfony/Component/Console/Input/InputDefinition))
+#4 C:/xampp/htdocs/laravel-app/vendor/laravel/framework/src/Illuminate/Console/Command.php(180): Symfony/Component/Console/Command/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#5 C:/xampp/htdocs/laravel-app/vendor/symfony/console/Application.php(1125): Illuminate/Console/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#6 C:/xampp/htdocs/laravel-app/vendor/symfony/console/Application.php(357): Symfony/Component/Console/Application->doRunCommand(Object(Illuminate/Foundation/Console/ServeCommand), Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#7 C:/xampp/htdocs/laravel-app/vendor/symfony/console/Application.php(196): Symfony/Component/Console/Application->doRun(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#8 C:/xampp/htdocs/laravel-app/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(198): Symfony/Component/Console/Application->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#9 C:/xampp/htdocs/laravel-app/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#10 C:/xampp/htdocs/laravel-app/artisan(16): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
+#11 {main}
+"} 
+[2026-11-30 14:34:41] testing.DEBUG: Catalog filters {"filters":{"price_max":"10000","sort":"cheap"},"sql":"select * from \"products\" where COALESCE(price, 0) <= ?","bindings":["10000"]} 
+[2026-11-30 14:35:11] testing.DEBUG: Catalog filters {"filters":{"price_max":"10000","sort":"cheap"},"sql":"select * from \"products\" where COALESCE(price, 0) <= ?","bindings":["10000"]} 
+[2026-11-30 14:35:41] testing.DEBUG: Catalog filters {"filters":{"price_max":"10000","sort":"cheap"},"sql":"select * from \"products\" where COALESCE(price, 0) <= ?","bindings":["10000"]} 
+[2026-11-30 14:35:41] testing.DEBUG: Catalog result names {"names":["Buku gratis","Buku murah","Buku mahal"]} 

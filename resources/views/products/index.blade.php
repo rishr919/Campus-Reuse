@@ -73,9 +73,44 @@
                         <p class="description">{{ $product->description }}</p>
                         <div class="muted" style="font-size:12px">{{ $product->campus_location ?: 'Lokasi belum dicantumkan' }}</div>
                         <div class="owner">
-                            <strong>{{ $product->owner->name }}</strong>
+                            <a href="{{ route('users.show', $product->owner) }}"><strong>{{ $product->owner->name }}</strong></a>
                             <div class="muted">{{ $product->owner->email }}</div>
                         </div>
+                        @auth
+                            @if ($product->user_id !== auth()->id())
+                                @php($userRequest = $userRequests->get($product->id))
+                                @if ($userRequest)
+                                    <div class="request-action">
+                                        <span class="badge status">Permintaan: {{ $userRequest->status_label }}</span>
+                                        @if (in_array($userRequest->status, ['diminta', 'diterima', 'dipesan', 'direservasi', 'menunggu_serah_terima']))
+                                            <form method="POST" action="{{ route('transactions.cancel', $userRequest) }}">
+                                                @csrf
+                                                @method('PATCH')
+                                                <button class="button secondary" type="submit">Batalkan</button>
+                                            </form>
+                                        @endif
+                                        @if ($userRequest->status === 'diterima')
+                                            <form method="POST" action="{{ route('transactions.reserve', $userRequest) }}">
+                                                @csrf
+                                                @method('PATCH')
+                                                <button class="button" type="submit">Reservasi Barang</button>
+                                            </form>
+                                        @endif
+                                    </div>
+                                @elseif ($product->status === 'tersedia')
+                                    <form class="request-action" method="POST" action="{{ route('transactions.store', $product) }}">
+                                        @csrf
+                                        <button class="button" type="submit">Ajukan Permintaan</button>
+                                    </form>
+                                @else
+                                    <div class="request-action"><span class="badge status">{{ ucfirst($product->status) }}</span></div>
+                                @endif
+                            @endif
+                        @else
+                            <div class="request-action">
+                                <a class="button" href="{{ route('login') }}">Masuk untuk Meminta</a>
+                            </div>
+                        @endauth
                     </div>
                 </article>
             @empty

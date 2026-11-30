@@ -1,5 +1,3 @@
-
-
 <?php $__env->startSection('title', 'Daftar - CampusReuse'); ?>
 
 <?php $__env->startSection('content'); ?>

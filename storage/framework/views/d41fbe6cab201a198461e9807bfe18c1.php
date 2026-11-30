@@ -1,5 +1,3 @@
-
-
 <?php $__env->startSection('title', 'Masuk - CampusReuse'); ?>
 
 <?php $__env->startSection('content'); ?>
